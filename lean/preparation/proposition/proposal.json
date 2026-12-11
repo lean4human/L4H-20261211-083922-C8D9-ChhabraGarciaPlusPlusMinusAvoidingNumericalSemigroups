@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Take $\\mathbb N=\\{0,1,2,\\ldots\\}$. A numerical semigroup is a subset of $\\mathbb N$ that contains $0$, is closed under addition, and has finite complement in $\\mathbb N$. The domain includes $S=\\mathbb N$.",
+      "id": "numerical-semigroup-domain",
+      "lean_fragment": "  ∀ S : Set ℕ,\n    (0 ∈ S ∧\n      (∀ x y : ℕ, x ∈ S → y ∈ S → x + y ∈ S) ∧\n      (∃ c : ℕ, ∀ n : ℕ, c ≤ n → n ∈ S) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Classify the numerical semigroups that avoid the pattern $++-$. This means that for every $n\\in\\mathbb N$,\n$$\n(n\\in S\\ \\text{and}\\ n+1\\in S)\\ \\Longrightarrow\\ n+2\\in S.\n$$",
+      "id": "consecutive-membership-rule",
+      "lean_fragment": "      (∀ n : ℕ, n ∈ S → n + 1 ∈ S → n + 2 ∈ S)) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that a subset $S\\subseteq\\mathbb N$ is a numerical semigroup avoiding $++-$ if and only if there is a unique pair $(m,a)$ satisfying all of the following conditions.",
+      "id": "classification-and-uniqueness",
+      "lean_fragment": "  ∀ S : Set ℕ,\n    (0 ∈ S ∧\n      (∀ x y : ℕ, x ∈ S → y ∈ S → x + y ∈ S) ∧\n      (∃ c : ℕ, ∀ n : ℕ, c ≤ n → n ∈ S) ∧\n      (∀ n : ℕ, n ∈ S → n + 1 ∈ S → n + 2 ∈ S)) ↔\n    ∃! parameters : (Σ k : ℕ, Fin (k + 1) → ℕ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Give an explicit classification by residue classes. For a positive integer $m$ and a vector $a=(a_0,\\ldots,a_{m-1})$ of nonnegative integers, put $b_t=a_{t\\bmod m}$ for each $t\\in\\mathbb N$. For $0\\le r<m$ define",
+      "id": "positive-length-and-periodic-coordinates",
+      "lean_fragment": "    ∃! parameters : (Σ k : ℕ, Fin (k + 1) → ℕ),\n      let m := parameters.1 + 1\n      let b := fun n : ℕ =>\n        parameters.2 ⟨n % m, Nat.mod_lt n (Nat.zero_lt_succ parameters.1)⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nW_r=m a_r+r,\\qquad\nE_r=m\\max\\left\\{a_r,\\ b_{r+1}\\mathbin{\\dot{-}}\\left\\lfloor\\frac{r+1}{m}\\right\\rfloor\\right\\}+r,\n$$\nwhere $u\\mathbin{\\dot{-}}v=\\max\\{u-v,0\\}$ is subtraction truncated at zero.",
+      "id": "least-member-and-consecutive-start",
+      "lean_fragment": "      let w := fun r : ℕ => m * b r + r\n      let e := fun r : ℕ => m * max (b r) (b (r + 1) - (r + 1) / m) + r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- $a_0=0$, and $a_r>0$ for every $0<r<m$.",
+      "id": "normalization-at-multiplicity",
+      "lean_fragment": "      b 0 = 0 ∧\n        (∀ r : ℕ, 0 < r → r < m → 0 < b r) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For every $0\\le r,s<m$, $b_{r+s}\\le a_r+a_s+\\left\\lfloor\\frac{r+s}{m}\\right\\rfloor$.",
+      "id": "additive-closure-test",
+      "lean_fragment": "        (∀ r s : ℕ, r < m → s < m → b (r + s) ≤ b r + b s + (r + s) / m) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For every $0\\le r,s<m$, $W_s+1\\le m+E_r$.",
+      "id": "tail-test",
+      "lean_fragment": "        (∀ r s : ℕ, r < m → s < m → w s + 1 ≤ m + e r) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For every $n\\in\\mathbb N$, $n\\in S$ if and only if $b_n\\le\\left\\lfloor\\frac{n}{m}\\right\\rfloor$.",
+      "id": "membership-and-construction",
+      "lean_fragment": "        (∀ n : ℕ, n ∈ S ↔ b n ≤ n / m)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8e681c0134d600466302067b5049e2671667a76f",
+  "reading": {
+    "en": {
+      "contribution": "The target classifies these semigroups by their least positive element and one threshold per residue class. It gives finite arithmetic tests, reconstructs membership from the thresholds, and requires the parameter pair to be unique.",
+      "credit": "Arsh Chhabra and Stephan Ramon Garcia posed the classification in Problem Eight dot Three of their June 2025 preprint. They defined the avoidance rule in Section Seven and observed the full tail from any consecutive pair. The residue class formulation is the contribution of the Lean target.",
+      "motivation": "A consecutive pair in an avoiding numerical semigroup forces every subsequent natural number to belong to the semigroup. The authors ask for an explicit classification of all semigroups with this property.",
+      "statement": "Classify the numerical semigroups that avoid the pattern $++-$. This means that for every $n\\in\\mathbb N$,\n$$\n(n\\in S\\ \\text{and}\\ n+1\\in S)\\ \\Longrightarrow\\ n+2\\in S.\n$$\n\nGive an explicit classification by residue classes. For a positive integer $m$ and a vector $a=(a_0,\\ldots,a_{m-1})$ of nonnegative integers, put $b_t=a_{t\\bmod m}$ for each $t\\in\\mathbb N$. For $0\\le r<m$ define\n$$\nW_r=m a_r+r,\\qquad\nE_r=m\\max\\left\\{a_r,\\ b_{r+1}\\mathbin{\\dot{-}}\\left\\lfloor\\frac{r+1}{m}\\right\\rfloor\\right\\}+r,\n$$\nwhere $u\\mathbin{\\dot{-}}v=\\max\\{u-v,0\\}$ is subtraction truncated at zero.\n\nProve that a subset $S\\subseteq\\mathbb N$ is a numerical semigroup avoiding $++-$ if and only if there is a unique pair $(m,a)$ satisfying all of the following conditions.\n\n- $a_0=0$, and $a_r>0$ for every $0<r<m$.\n- For every $0\\le r,s<m$, $b_{r+s}\\le a_r+a_s+\\left\\lfloor\\frac{r+s}{m}\\right\\rfloor$.\n- For every $0\\le r,s<m$, $W_s+1\\le m+E_r$.\n- For every $n\\in\\mathbb N$, $n\\in S$ if and only if $b_n\\le\\left\\lfloor\\frac{n}{m}\\right\\rfloor$.",
+      "title": "Classifying numerical semigroups in which adjacent elements force a tail"
+    },
+    "zh": {
+      "contribution": "目标用最小正元和每个剩余类的进入阈值给出分类，通过有限个算术条件判定参数能否构造这类半群，以阈值恢复成员关系，并要求参数对唯一。",
+      "credit": "阿尔什·恰布拉与斯蒂芬·拉蒙·加西亚在二〇二五年六月首版预印本的第八点三题提出该分类问题。他们在第七节定义避型条件，并指出任意相邻成员对都会开启完整尾段。剩余类参数化是本次精确表述所采用的分类形式。",
+      "motivation": "在满足避型条件的数值半群中，只要有一对相邻自然数同属半群，以后所有自然数也都属于该半群。原作者要求刻画具有这一性质的全部数值半群。",
+      "statement": "刻画避免模式 $++-$ 的数值半群。也就是说，对每个 $n\\in\\mathbb N$，要求\n$$\nn\\in S\\ \\land\\ n+1\\in S\\ \\Longrightarrow\\ n+2\\in S.\n$$\n\n用剩余类参数给出显式分类。对正整数 $m$ 和非负整数向量 $a=(a_0,\\ldots,a_{m-1})$，令 $b_t=a_{t\\bmod m}$，其中 $t\\in\\mathbb N$。对 $0\\le r<m$，定义\n$$\nW_r=m a_r+r,\\qquad\nE_r=m\\max\\left\\{a_r,\\ b_{r+1}\\mathbin{\\dot{-}}\\left\\lfloor\\frac{r+1}{m}\\right\\rfloor\\right\\}+r,\n$$\n其中 $u\\mathbin{\\dot{-}}v=\\max\\{u-v,0\\}$ 表示截断至零的减法。\n\n证明子集 $S\\subseteq\\mathbb N$ 是避免 $++-$ 的数值半群，当且仅当存在唯一的一对 $(m,a)$ 满足下列全部条件。\n\n- $a_0=0$，且对每个 $0<r<m$，有 $a_r>0$。\n- 对每个 $0\\le r,s<m$，有 $b_{r+s}\\le a_r+a_s+\\left\\lfloor\\frac{r+s}{m}\\right\\rfloor$。\n- 对每个 $0\\le r,s<m$，有 $W_s+1\\le m+E_r$。\n- 对每个 $n\\in\\mathbb N$，$n\\in S$ 当且仅当 $b_n\\le\\left\\lfloor\\frac{n}{m}\\right\\rfloor$。",
+      "title": "相邻元素必延伸为尾段的数值半群分类"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-083922-C8D9-ChhabraGarciaPlusPlusMinusAvoidingNumericalSemigroups",
+  "review_scope": {
+    "boundary_cases": "Length one gives the whole set of natural numbers and conductor zero. The last residue wraps to zero when its successor is taken. A residue with no gap satisfies its gap comparison automatically.",
+    "correspondence": {
+      "conclusion": "The target asserts both directions of a characterization and uniqueness of the entire parameter pair. The membership rule gives an explicit construction from any normalized vector satisfying the tests.",
+      "correspondence": "The left side is the paper definition including its natural number domain. On the right, the positive length is the multiplicity and the coordinates are the quotients of the least residue members. Quotient carries test closure, and comparing consecutive starts with the last gaps tests avoidance.",
+      "definitions": "A numerical semigroup is an additive submonoid of the natural numbers with finite complement. Avoidance requires the second successor to belong whenever a natural number and its successor both belong. The manuscript defines a periodic residue threshold, the least member, and the least consecutive start.",
+      "hypotheses": "Every subset of the natural numbers is tested. Zero membership, additive closure, a full tail, and the consecutive membership rule jointly make up the left side. The right side considers a positive length, nonnegative thresholds, and the stated normalization and finite tests.",
+      "reviewer": "site-review-VN6dfaUvVXC63eruvGKoEOnl3oa4tlCgR3bS4FbBmbo",
+      "scope": "This formulation covers all the semigroups in Problem Eight dot Three. The matrix dimension of a fixed example, the classification of third order matrix realizations, and the Lucas sequence question are separate problems.",
+      "source_statement": "Section Eight, Problem Eight dot Three, on page fourteen of the first preprint asks for a characterization of the avoiding numerical semigroups. The definition is in Section Seven on the same page and the numerical semigroup domain is given in Section One."
+    },
+    "dependencies": "The target imports Mathlib for natural number arithmetic, sets, and bounded residues. The textual correspondence uses finite complement, quotient and remainder, least elements, and the tail observation of Section Seven.",
+    "domains": "The underlying set is any subset of the natural numbers including zero. The length is positive, coordinates are natural numbers indexed by bounded residues, and membership quantifies over all natural numbers.",
+    "nonvacuity": "The whole set of natural numbers and ordinary tails with zero adjoined give admissible witnesses. The paper example generated by three and four fails the avoidance condition at its first consecutive pair.",
+    "preparer": "site-publication-8e681c0134d600466302067b5049e2671667a76f",
+    "reviewer": "site-review-VN6dfaUvVXC63eruvGKoEOnl3oa4tlCgR3bS4FbBmbo",
+    "source_sha256": "9ca27f92b4eea4176c3a48bce2d8a578dbad1b826023e685feb21119549d6d0c",
+    "target_digest": "dd540b3bd915f6ee69e41ec267e4eb31ab48b717b4b9e7108277467626d26372"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Arsh Chhabra",
+      "Stephan Ramon Garcia"
+    ],
+    "locator": "Section Eight, Problem Eight dot Three, page fourteen. The pattern is defined in Section Seven on the same page. The definition of a numerical semigroup is on page one.",
+    "path": "README.md",
+    "prior_credit": "Arsh Chhabra and Stephan Ramon Garcia posed the classification question and defined the avoidance pattern. They observed that the first consecutive pair in an avoiding semigroup starts its tail. The residue class parametrization is the form chosen for the Lean target.",
+    "revision": "8e681c0134d600466302067b5049e2671667a76f",
+    "sha256": "9ca27f92b4eea4176c3a48bce2d8a578dbad1b826023e685feb21119549d6d0c"
+  },
+  "source_digest": "9ca27f92b4eea4176c3a48bce2d8a578dbad1b826023e685feb21119549d6d0c",
+  "sources": {
+    "README.md": {
+      "sha256": "9ca27f92b4eea4176c3a48bce2d8a578dbad1b826023e685feb21119549d6d0c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ S : Set ℕ,\n    (0 ∈ S ∧\n      (∀ x y : ℕ, x ∈ S → y ∈ S → x + y ∈ S) ∧\n      (∃ c : ℕ, ∀ n : ℕ, c ≤ n → n ∈ S) ∧\n      (∀ n : ℕ, n ∈ S → n + 1 ∈ S → n + 2 ∈ S)) ↔\n    ∃! parameters : (Σ k : ℕ, Fin (k + 1) → ℕ),\n      let m := parameters.1 + 1\n      let b := fun n : ℕ =>\n        parameters.2 ⟨n % m, Nat.mod_lt n (Nat.zero_lt_succ parameters.1)⟩\n      let w := fun r : ℕ => m * b r + r\n      let e := fun r : ℕ => m * max (b r) (b (r + 1) - (r + 1) / m) + r\n      b 0 = 0 ∧\n        (∀ r : ℕ, 0 < r → r < m → 0 < b r) ∧\n        (∀ r s : ℕ, r < m → s < m → b (r + s) ≤ b r + b s + (r + s) / m) ∧\n        (∀ r s : ℕ, r < m → s < m → w s + 1 ≤ m + e r) ∧\n        (∀ n : ℕ, n ∈ S ↔ b n ≤ n / m)\n",
+    "state": "preparing",
+    "target_digest": "dd540b3bd915f6ee69e41ec267e4eb31ab48b717b4b9e7108277467626d26372"
+  },
+  "target_id": "proposition"
+}
