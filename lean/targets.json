@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-083922-C8D9-ChhabraGarciaPlusPlusMinusAvoidingNumericalSemigroups",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Classify the numerical semigroups that avoid the pattern $++-$. This means that for every $n\\in\\mathbb N$,\n$$\n(n\\in S\\ \\text{and}\\ n+1\\in S)\\ \\Longrightarrow\\ n+2\\in S.\n$$\n\nGive an explicit classification by residue classes. For a positive integer $m$ and a vector $a=(a_0,\\ldots,a_{m-1})$ of nonnegative integers, put $b_t=a_{t\\bmod m}$ for each $t\\in\\mathbb N$. For $0\\le r<m$ define\n$$\nW_r=m a_r+r,\\qquad\nE_r=m\\max\\left\\{a_r,\\ b_{r+1}\\mathbin{\\dot{-}}\\left\\lfloor\\frac{r+1}{m}\\right\\rfloor\\right\\}+r,\n$$\nwhere $u\\mathbin{\\dot{-}}v=\\max\\{u-v,0\\}$ is subtraction truncated at zero.\n\nProve that a subset $S\\subseteq\\mathbb N$ is a numerical semigroup avoiding $++-$ if and only if there is a unique pair $(m,a)$ satisfying all of the following conditions.\n\n- $a_0=0$, and $a_r>0$ for every $0<r<m$.\n- For every $0\\le r,s<m$, $b_{r+s}\\le a_r+a_s+\\left\\lfloor\\frac{r+s}{m}\\right\\rfloor$.\n- For every $0\\le r,s<m$, $W_s+1\\le m+E_r$.\n- For every $n\\in\\mathbb N$, $n\\in S$ if and only if $b_n\\le\\left\\lfloor\\frac{n}{m}\\right\\rfloor$.",
+          "title": "Classifying numerical semigroups in which adjacent elements force a tail",
+          "value": "The classification gives a unique residue class description of every numerical semigroup with this consecutive membership pattern and gives finite arithmetic conditions for constructing all of them."
+        },
+        "zh": {
+          "statement": "刻画避免模式 $++-$ 的数值半群。也就是说，对每个 $n\\in\\mathbb N$，要求\n$$\nn\\in S\\ \\land\\ n+1\\in S\\ \\Longrightarrow\\ n+2\\in S.\n$$\n\n用剩余类参数给出显式分类。对正整数 $m$ 和非负整数向量 $a=(a_0,\\ldots,a_{m-1})$，令 $b_t=a_{t\\bmod m}$，其中 $t\\in\\mathbb N$。对 $0\\le r<m$，定义\n$$\nW_r=m a_r+r,\\qquad\nE_r=m\\max\\left\\{a_r,\\ b_{r+1}\\mathbin{\\dot{-}}\\left\\lfloor\\frac{r+1}{m}\\right\\rfloor\\right\\}+r,\n$$\n其中 $u\\mathbin{\\dot{-}}v=\\max\\{u-v,0\\}$ 表示截断至零的减法。\n\n证明子集 $S\\subseteq\\mathbb N$ 是避免 $++-$ 的数值半群，当且仅当存在唯一的一对 $(m,a)$ 满足下列全部条件。\n\n- $a_0=0$，且对每个 $0<r<m$，有 $a_r>0$。\n- 对每个 $0\\le r,s<m$，有 $b_{r+s}\\le a_r+a_s+\\left\\lfloor\\frac{r+s}{m}\\right\\rfloor$。\n- 对每个 $0\\le r,s<m$，有 $W_s+1\\le m+E_r$。\n- 对每个 $n\\in\\mathbb N$，$n\\in S$ 当且仅当 $b_n\\le\\left\\lfloor\\frac{n}{m}\\right\\rfloor$。",
+          "title": "相邻元素必延伸为尾段的数值半群分类",
+          "value": "该分类为具有这一相邻成员模式的每个数值半群给出唯一的剩余类描述，并通过有限条算术条件构造全部此类半群。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Arsh Chhabra",
+          "Stephan Ramon Garcia"
+        ],
+        "locator": "Section Eight, Problem Eight dot Three, page fourteen. The pattern is defined in Section Seven on the same page. The definition of a numerical semigroup is on page one.",
+        "path": "README.md",
+        "prior_credit": "Arsh Chhabra and Stephan Ramon Garcia posed the classification question and defined the avoidance pattern. They observed that the first consecutive pair in an avoiding semigroup starts its tail. The residue class parametrization is the form chosen for the Lean target.",
+        "revision": "8e681c0134d600466302067b5049e2671667a76f",
+        "sha256": "9ca27f92b4eea4176c3a48bce2d8a578dbad1b826023e685feb21119549d6d0c"
+      },
+      "state": "preparing",
+      "target_digest": "dd540b3bd915f6ee69e41ec267e4eb31ab48b717b4b9e7108277467626d26372"
+    }
+  }
 }
